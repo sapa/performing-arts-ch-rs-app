@@ -89,6 +89,7 @@ pdfjs-viewer-element {
   background-color: rgba(220, 216, 230, 0.575);
   padding-left: 2%;
   padding-right: 2%;
+  margin-bottom: 2%;
 }
 #sapa-parts-module > h5:first-child {
   padding-top: 0.5rem;
@@ -420,4 +421,24 @@ span.Tree--leafNode {
 .vimeo-player {
   width: 100%;
   height: 600px;
+}
+
+.sapa-parts-module-nonperformativework {
+  background-color: #f1f1f3c5;
+  padding-left: 2%;
+  padding-right: 2%;
+  
+  > h5:first-child {
+    padding-top: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  h6 {
+    margin-bottom: 1rem;
+
+    a {
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+  }
 }

@@ -1,0 +1,24 @@
+fields:
+   
+  - id: ExpressionCreation_NPE_frbroo_R17_created
+    iri: http://performing-arts.ch/ldp-assets/fieldDefinitionContainer/ExpressionCreation_NPE_frbroo_R17_created
+    datatype: xsd:anyURI
+    minOccurs: 1
+    maxOccurs: 1
+    domain: frbroo:F28_Expression_Creation
+    queries:
+      - select: 'SELECT $value WHERE { $value frbroo:R17_created $subject . } '
+      - insert: 'INSERT { $value frbroo:R17_created $subject . }  WHERE { }'
+      - delete: 'DELETE { $value a frbroo:F28_Expression_Creation . } WHERE {}'
+
+  - id: ExpressionCreation_NPE_frbroo_ConsistOf
+    iri: http://performing-arts.ch/ldp-assets/fieldDefinitionContainer/ExpressionCreation_NPE_frbroo_ConsistOf
+    label: Activity
+    minOccurs: 1
+    datatype: xsd:anyURI
+    domain: http://www.cidoc-crm.org/cidoc-crm/E7_Activity
+    range: http://www.cidoc-crm.org/cidoc-crm/E7_Activity
+    queries:
+      - select: 'SELECT ?value WHERE { $subject crm:P9_consists_of ?value . }'
+      - insert: 'INSERT { $subject crm:P9_consists_of ?value . } WHERE {}'
+      - delete: 'DELETE { $subject crm:P9_consists_of ?value . } WHERE {}' 
