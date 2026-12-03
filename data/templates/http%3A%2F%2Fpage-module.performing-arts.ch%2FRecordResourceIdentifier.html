@@ -61,7 +61,7 @@
                 template='<div>
                     {{#ifCond bindings.length ">" 0}}<h5>{{bindings.0.label.value}}</h5>{{/ifCond}}
                     <ul class="list-unstyled">{{#each bindings}}
-                        <li><a href="{{scope_url.value}}" target="_blank">{{scope_id.value}}</a></li>
+                        <li><a href="{{{scope_url.value}}}" target="_blank">{{scope_id.value}}</a></li>
                     {{/each}}</ul>    
                     </div>'>
             </semantic-query>
