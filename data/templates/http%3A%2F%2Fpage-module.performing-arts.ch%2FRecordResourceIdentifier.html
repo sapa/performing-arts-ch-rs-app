@@ -58,15 +58,11 @@
 		    BIND(STRBEFORE(STR(?scope_url_end), ".html") AS ?scope_id)
                     # BIND(CONCAT("https://scope.tanzarchiv.ch/tanzarchiv/detail.aspx-ID=", ?scope_id, ".html") AS ?scope_url)
                 }'
-                template="{{> template}}">
-
-		<template id="template">
-		    <div>
+                template='<div>
                     {{#ifCond bindings.length ">" 0}}<h5>{{bindings.0.label.value}}</h5>{{/ifCond}}
                     <ul class="list-unstyled">{{#each bindings}}
-                        <li><a href="{{scope_url.value}}" target="_blank">{{scope_id.value}}</a></li>
-                    {{/each}}</ul>
-                    </div>
-		</template>
+                        <li><a href="{{{scope_url.value}}}" target="_blank">{{scope_id.value}}</a></li>
+                    {{/each}}</ul>    
+                    </div>'>
             </semantic-query>
             [[/if]]
