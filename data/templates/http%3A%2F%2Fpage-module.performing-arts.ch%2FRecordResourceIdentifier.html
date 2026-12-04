@@ -52,15 +52,16 @@
                 query='SELECT ?label ?scope_url ?scope_id  WHERE {
             VALUES (?label) { ( "[[i18n "field_scope_id" bundle="sapa-fields"]]") }
         
-                    ?? owl:sameAs ?scope.
-                    FILTER(CONTAINS(STR(?scope), "http://catalogue.collectiondeladanse.ch")) .
-                    BIND(STRAFTER(STR(?scope), "?ID=") AS ?scope_id)
-                    BIND(CONCAT("https://scope.tanzarchiv.ch/tanzarchiv/detail.aspx-ID=", ?scope_id, ".html") AS ?scope_url)
+                    ?? owl:sameAs ?scope_url.
+                    FILTER(CONTAINS(STR(?scope_url), "https://scope.performing-arts.ch")) .
+                    BIND(STRAFTER(STR(?scope_url), "ID=") AS ?scope_url_end)
+            BIND(STRBEFORE(STR(?scope_url_end), ".html") AS ?scope_id)
+                    # BIND(CONCAT("https://scope.tanzarchiv.ch/tanzarchiv/detail.aspx-ID=", ?scope_id, ".html") AS ?scope_url)
                 }'
                 template='<div>
                     {{#ifCond bindings.length ">" 0}}<h5>{{bindings.0.label.value}}</h5>{{/ifCond}}
                     <ul class="list-unstyled">{{#each bindings}}
-                        <li><a href="{{scope_url.value}}" target="_blank">{{scope_id.value}}</a></li>
+                        <li><a href="{{{scope_url.value}}}" target="_blank">{{scope_id.value}}</a></li>
                     {{/each}}</ul>    
                     </div>'>
             </semantic-query>
