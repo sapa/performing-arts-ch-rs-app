@@ -19,7 +19,7 @@
                         WHERE {
                             BIND(<{{nonPerformativeWork.value}}> AS ?nPerformaceWork)
                             OPTIONAL { ?nPerformaceWork rdfs:label ?NPE_label . }
-                            BIND(IF(BOUND(?NPE_label),?NPE_label,"[description in progress]") AS ?label)
+                            BIND(IF(BOUND(?NPE_label),?NPE_label,"Title [description in progress]") AS ?label)
                         }'
                 template='
                         <h5><semantic-link iri="{{bindings.0.nPerformaceWork.value}}">{{bindings.0.label.value}}</semantic-link></h5>'
